@@ -57,7 +57,7 @@ Never drop a role to save space. Never remove a section. Never cut a real metric
 ## How to run the checker
 
 ```bash
-python scripts/cv_check.py --json cv.json --jd job.txt --master master-cv.txt --cover cover-letter.txt --out check-report.json
+python scripts/cv_check.py --json _work/cv.json --jd _work/job.txt --master _work/master-cv.txt --cover _work/cover-letter.txt --out _work/check-report.json
 ```
 
 Add `--strict` to fail on validation errors. Add `--format json` for machine-readable output. The report includes:

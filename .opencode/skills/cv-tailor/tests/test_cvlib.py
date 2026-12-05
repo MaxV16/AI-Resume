@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -86,16 +88,25 @@ class CvLibTests(unittest.TestCase):
         self.assertIn("linkedin.com/in/alexmorgan", html)
 
     def test_cv_html_uses_template_sections(self):
-        html = render_cv_html(DATA)
+        html = render_cv_html(DATA, highlight_keywords=True)
         for heading in ("Education", "Skills", "Technical Skills", "Soft Skills", "Professional Experience", "Projects"):
             self.assertIn(heading, html)
         self.assertIn('<p class="bullet">', html)
         self.assertIn("<strong>SIEM</strong>", html)
 
+    def test_cv_html_has_no_keyword_bold_by_default(self):
+        html = render_cv_html(DATA)
+        self.assertNotIn("<strong>SIEM</strong>", html)
+        self.assertNotIn("<strong>Python</strong>", html)
+
     def test_cover_html_marks_salutation(self):
-        html = render_cover_html("Dear Hiring Manager,\n\nI use Python and SIEM.\n\nSincerely,\nAlex", DATA["keywords"])
+        html = render_cover_html("Dear Hiring Manager,\n\nI use Python and SIEM.\n\nSincerely,\nAlex", DATA["keywords"], highlight_keywords=True)
         self.assertIn('class="salutation"', html)
         self.assertIn("<strong>Python</strong>", html)
+
+    def test_cover_html_has_no_keyword_bold_by_default(self):
+        html = render_cover_html("Dear Hiring Manager,\n\nI use Python and SIEM.\n\nSincerely,\nAlex", DATA["keywords"])
+        self.assertNotIn("<strong>Python</strong>", html)
 
     def test_cover_check_passes_sample(self):
         cover = load("sample-cover.txt")
@@ -139,6 +150,47 @@ class CvLibTests(unittest.TestCase):
         data["projects"] = ""
         result = validate(build_cv_text(data), data, JOB, MASTER)
         self.assertTrue(any("Projects section is empty" in e for e in result["errors"]))
+
+    def test_render_cli_creates_clean_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            work = out / "_work"
+            work.mkdir()
+            (work / "cv.json").write_text(json.dumps(DATA), encoding="utf-8")
+            cover = work / "cover-letter.txt"
+            cover.write_text(load("sample-cover.txt"), encoding="utf-8")
+            answers = work / "answers.json"
+            answers.write_text(
+                json.dumps({
+                    "why": "The role fits my automation background.",
+                    "tell": "I am a final-year computing student.",
+                    "salary": "EUR 35,000 to 45,000.",
+                    "availability": "2027 graduate start.",
+                }),
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "cv_render.py"),
+                    "--json", str(work / "cv.json"),
+                    "--outdir", str(out),
+                    "--cover", str(cover),
+                    "--answers", str(answers),
+                    "--quiet",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertTrue((work / "cv.txt").exists())
+            self.assertTrue((work / "cv.html").exists())
+            self.assertTrue((work / "cover-letter.html").exists())
+            self.assertTrue((out / "Application Answers.md").exists())
+            self.assertTrue((out / "Final").is_dir())
+            answers_text = (out / "Application Answers.md").read_text(encoding="utf-8")
+            self.assertIn("Copy-paste CV", answers_text)
+            self.assertIn("Copy-paste cover letter", answers_text)
 
 
 if __name__ == "__main__":

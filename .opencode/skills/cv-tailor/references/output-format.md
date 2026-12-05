@@ -1,6 +1,6 @@
 # Output format
 
-The canonical output is `cv.json` plus `cv.txt`. The JSON is the editable source; `cv.txt` is generated from it and is what the 2,851-character budget is measured against.
+The editable source is `_work/cv.json`; `_work/cv.txt` is generated from it and is what the 2,851-character budget is measured against. The clean submission files are `Final/<Name> - CV.pdf`, `Final/<Name> - Cover Letter.pdf` and `Application Answers.md`.
 
 ## `cv.json`
 
@@ -79,23 +79,65 @@ Home Lab Intrusion Detection (Suricata, Docker, Linux)
 
 The generated `cv.txt` has a blank line between each section and no trailing newline. `cv_check.py` strips surrounding whitespace before counting, so a final newline does not matter, but do not add extra blank lines: the 2,851 budget includes them.
 
-## Files in the output directory
+## `_work/answers.json`
+
+```json
+{
+  "why": "Two or three specific sentences on why this company and role.",
+  "tell": "A short spoken-style tell-me-about-yourself answer.",
+  "salary": "A range with a one-line justification.",
+  "availability": "The real start date or notice period.",
+  "before": [
+    "Verify dates and grades against the master CV.",
+    "Open the live job page again before submitting."
+  ]
+}
+```
+
+`answers.json` is the source for `Application Answers.md`. It is not submitted. Keep salary and availability honest and specific to the location.
+
+## Output directory layout
+
+```text
+<application>/
+├── Final/
+│   ├── <Name> - CV.pdf
+│   └── <Name> - Cover Letter.pdf
+├── Application Answers.md
+└── _work/
+    ├── master-cv.txt
+    ├── job.txt
+    ├── job-url.txt
+    ├── cv.json
+    ├── cv.txt
+    ├── cv.html
+    ├── cover-letter.txt
+    ├── cover-letter.html
+    ├── answers.json
+    ├── check-report.json
+    └── interview-prep.md
+```
 
 | File | Purpose |
 | --- | --- |
-| `master-cv.txt` | The user's source CV, saved unchanged for traceability |
-| `job.txt` | The job description, saved unchanged |
-| `cv.json` | Editable tailored CV fields and keywords |
-| `cv.txt` | Canonical plain-text CV, budget-checked |
-| `cv.html` | Styled A4 preview |
-| `cv.pdf` | One-page PDF when a browser is available |
-| `cover-letter.txt` | Plain-text cover letter |
-| `cover-letter.html` | Styled cover letter preview |
-| `cover-letter.pdf` | PDF when a browser is available |
-| `interview-prep.md` | Interview questions and STAR answers |
-| `check-report.json` | Full checker output for the final draft |
+| `Final/<Name> - CV.pdf` | The one-page CV to upload |
+| `Final/<Name> - Cover Letter.pdf` | The one-page cover letter to upload |
+| `Application Answers.md` | Clean copy-paste CV, cover letter and form answers |
+| `_work/master-cv.txt` | The user's source CV, saved unchanged |
+| `_work/job.txt` | The job description used for tailoring |
+| `_work/job-url.txt` | The live posting link |
+| `_work/cv.json` | Editable tailored CV fields and keywords |
+| `_work/cv.txt` | Canonical plain-text CV, budget-checked |
+| `_work/cv.html` | Styled A4 preview |
+| `_work/cover-letter.txt` | Plain-text cover letter |
+| `_work/cover-letter.html` | Styled cover letter preview |
+| `_work/answers.json` | Source for the form answers |
+| `_work/check-report.json` | Full checker output for the final draft |
+| `_work/interview-prep.md` | Optional interview questions and STAR answers |
 
 Use company and role in the directory name when known, for example `resume-output/example-bank-security-analyst/`.
+
+The submitted PDFs must use normal formatting. Do not bold job keywords or metrics in the final CV or cover letter. The renderer does this by default and also replaces Chrome/Skia metadata with the candidate name and document title.
 
 ## Hard rules
 

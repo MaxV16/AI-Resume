@@ -812,6 +812,11 @@ def bold_keywords(text: str, keywords: list[str]) -> str:
     return rx.sub(lambda m: f"<strong>{m.group(0)}</strong>", escaped)
 
 
+def format_text(text: str, keywords: list[str], highlight: bool) -> str:
+    """Escape text, optionally bolding job keywords for the live preview."""
+    return bold_keywords(text, keywords) if highlight else escape_html(text)
+
+
 def render_contact(contact_text: str) -> str:
     p = parse_contact(contact_text)
     items = []
@@ -838,7 +843,7 @@ def render_contact(contact_text: str) -> str:
     return out
 
 
-def render_education(text: str, keywords: list[str]) -> str:
+def render_education(text: str, keywords: list[str], highlight: bool = False) -> str:
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     out = ""
     idx = 0
@@ -851,13 +856,13 @@ def render_education(text: str, keywords: list[str]) -> str:
         idx = 1
     for line in lines[idx:]:
         if line.startswith("-"):
-            out += f'<p class="bullet">{bold_keywords(line[1:].strip(), keywords)}</p>'
+            out += f'<p class="bullet">{format_text(line[1:].strip(), keywords, highlight)}</p>'
         else:
-            out += f'<p class="meta">{bold_keywords(line, keywords)}</p>'
+            out += f'<p class="meta">{format_text(line, keywords, highlight)}</p>'
     return out
 
 
-def render_skill_items(text: str, keywords: list[str]) -> str:
+def render_skill_items(text: str, keywords: list[str], highlight: bool = False) -> str:
     lines = [re.sub(r"^[-*•]\s*", "", l.strip()) for l in text.splitlines() if l.strip()]
     items = []
     for line in lines:
@@ -865,13 +870,13 @@ def render_skill_items(text: str, keywords: list[str]) -> str:
         if 0 < colon < 40:
             category = line[:colon].strip()
             value = line[colon + 1:].strip()
-            items.append(f"<li><strong>{escape_html(category)}:</strong> {bold_keywords(value, keywords)}</li>")
+            items.append(f"<li><strong>{escape_html(category)}:</strong> {format_text(value, keywords, highlight)}</li>")
         else:
-            items.append(f"<li>{bold_keywords(line, keywords)}</li>")
+            items.append(f"<li>{format_text(line, keywords, highlight)}</li>")
     return '<ul class="skill-list">' + "".join(items) + "</ul>"
 
 
-def render_timeline(text: str, keywords: list[str], split_title: bool) -> str:
+def render_timeline(text: str, keywords: list[str], split_title: bool, highlight: bool = False) -> str:
     entries = parse_entries(text)
     out = []
     for entry in entries:
@@ -891,7 +896,7 @@ def render_timeline(text: str, keywords: list[str], split_title: bool) -> str:
                 dates_html += f"<br>{escape_html(', '.join(meta_parts[1:]))}"
             dates_html += "</div>"
 
-        bullets = "".join(f"<li>{bold_keywords(b, keywords)}</li>" for b in entry["bullets"])
+        bullets = "".join(f"<li>{format_text(b, keywords, highlight)}</li>" for b in entry["bullets"])
         out.append(
             f'<div class="entry">{dates_html}<div class="entry-body"><p class="entry-title">{title_html}</p>'
             + (f"<ul>{bullets}</ul>" if bullets else "")
@@ -900,32 +905,32 @@ def render_timeline(text: str, keywords: list[str], split_title: bool) -> str:
     return "".join(out)
 
 
-def render_cv_html(data: dict) -> str:
+def render_cv_html(data: dict, highlight_keywords: bool = False) -> str:
     keywords = data.get("keywords") if isinstance(data.get("keywords"), list) else []
     keywords = [str(k) for k in keywords if str(k).strip()]
     out = render_contact(str(data.get("contact", "") or ""))
     education = str(data.get("education", "") or "").strip()
     if education:
-        out += f"<h2>Education</h2>{render_education(education, keywords)}"
+        out += f"<h2>Education</h2>{render_education(education, keywords, highlight_keywords)}"
     tech = str(data.get("techSkills", "") or "").strip()
     soft = str(data.get("softSkills", "") or "").strip()
     if tech or soft:
         out += '<h2>Skills</h2><div class="skills-grid">'
         if tech:
-            out += f'<div><h3>Technical Skills</h3>{render_skill_items(tech, keywords)}</div>'
+            out += f'<div><h3>Technical Skills</h3>{render_skill_items(tech, keywords, highlight_keywords)}</div>'
         if soft:
-            out += f'<div><h3>Soft Skills</h3>{render_skill_items(soft, keywords)}</div>'
+            out += f'<div><h3>Soft Skills</h3>{render_skill_items(soft, keywords, highlight_keywords)}</div>'
         out += "</div>"
     experience = str(data.get("experience", "") or "").strip()
     if experience:
-        out += f"<h2>Professional Experience</h2>{render_timeline(experience, keywords, True)}"
+        out += f"<h2>Professional Experience</h2>{render_timeline(experience, keywords, True, highlight_keywords)}"
     projects = str(data.get("projects", "") or "").strip()
     if projects:
-        out += f"<h2>Projects</h2>{render_timeline(projects, keywords, False)}"
+        out += f"<h2>Projects</h2>{render_timeline(projects, keywords, False, highlight_keywords)}"
     return out
 
 
-def render_cover_html(cover_text: str, keywords: list[str]) -> str:
+def render_cover_html(cover_text: str, keywords: list[str], highlight_keywords: bool = False) -> str:
     blocks = re.split(r"\n\s*\n", cover_text.strip())
     out = []
     for block in blocks:
@@ -933,7 +938,7 @@ def render_cover_html(cover_text: str, keywords: list[str]) -> str:
         if not block:
             continue
         cls = ' class="salutation"' if re.match(r"^(Dear|Sincerely)", block) else ""
-        body = "<br>".join(bold_keywords(line, keywords) for line in block.splitlines())
+        body = "<br>".join(format_text(line, keywords, highlight_keywords) for line in block.splitlines())
         out.append(f"<p{cls}>{body}</p>")
     return "".join(out)
 
@@ -1020,6 +1025,49 @@ def pdf_page_count(pdf_path: str | Path) -> int | None:
         return max(counts)
     pages = re.findall(rb"/Type\s*/Page[^s]", data)
     return len(pages) or None
+
+
+def clean_pdf_metadata(pdf_path: str | Path, title: str, author: str, subject: str) -> tuple[bool, str]:
+    """Replace generator metadata with the candidate's own details.
+
+    Chrome writes HeadlessChrome and Skia/PDF into every PDF. That looks
+    machine-generated, so the final document is rewritten with only the
+    candidate name and document title. pypdf is a build-time dependency of
+    this cleaner, not of the content.
+    """
+    path = Path(pdf_path)
+    if not path.exists():
+        return False, f"{path} does not exist"
+    try:
+        from pypdf import PdfReader, PdfWriter
+    except ImportError:
+        return False, "pypdf is not installed; run pip install pypdf"
+
+    try:
+        reader = PdfReader(str(path))
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        writer.add_metadata({
+            "/Title": title,
+            "/Author": author,
+            "/Subject": subject,
+            "/Creator": author,
+            "/Producer": author,
+            "/Keywords": "",
+        })
+        try:
+            if "/Metadata" in writer._root_object:
+                del writer._root_object["/Metadata"]
+        except Exception:
+            pass
+        tmp = path.with_name(path.stem + ".clean.tmp.pdf")
+        with tmp.open("wb") as fh:
+            writer.write(fh)
+        tmp.replace(path)
+        return True, str(path)
+    except Exception as exc:  # noqa: BLE001 - report the concrete failure
+        return False, f"Could not clean PDF metadata: {exc}"
 
 
 # ---------------------------------------------------------------------------

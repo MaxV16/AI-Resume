@@ -206,6 +206,8 @@ Copy-Item -Recurse -Force .opencode\skills\cv-tailor "$HOME\.config\opencode\ski
 
 Then ask OpenCode to tailor your CV to a job description, or call `@cv-tailor`. The skill includes the full prompt pack, a deterministic ATS checker, the app's print stylesheet, and a sample application.
 
+Each application gets a clean `Final/` folder containing only `<Name> - CV.pdf` and `<Name> - Cover Letter.pdf`, with working files kept in `_work/` and a copy-paste `Application Answers.md`. Final PDFs use plain formatting and clean metadata, without Chrome, Skia or Python generator strings.
+
 Run the skill tests:
 
 ```bash
