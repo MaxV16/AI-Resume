@@ -194,11 +194,13 @@ Install it globally:
 
 ```bash
 # macOS / Linux / Git Bash
+mkdir -p ~/.config/opencode/skills
 cp -R .opencode/skills/cv-tailor ~/.config/opencode/skills/
 ```
 
 ```powershell
 # Windows PowerShell
+New-Item -ItemType Directory -Force "$HOME\.config\opencode\skills" | Out-Null
 Copy-Item -Recurse -Force .opencode\skills\cv-tailor "$HOME\.config\opencode\skills\"
 ```
 
