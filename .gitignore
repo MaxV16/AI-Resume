@@ -7,3 +7,6 @@ exports/
 *.log
 dist/
 coverage/
+__pycache__/
+*.pyc
+resume-output/

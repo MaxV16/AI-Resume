@@ -186,6 +186,31 @@ Tests check for:
 - AI cover letter generation
 - No em dashes in source
 
+## OpenCode Skill
+
+The `cv-tailor` skill packages the same tailoring rules for OpenCode, so you can generate the CV, cover letter, ATS score and interview prep from chat without the web app or a DeepSeek key. It lives in `.opencode/skills/cv-tailor`.
+
+Install it globally:
+
+```bash
+# macOS / Linux / Git Bash
+cp -R .opencode/skills/cv-tailor ~/.config/opencode/skills/
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item -Recurse -Force .opencode\skills\cv-tailor "$HOME\.config\opencode\skills\"
+```
+
+Then ask OpenCode to tailor your CV to a job description, or call `@cv-tailor`. The skill includes the full prompt pack, a deterministic ATS checker, the app's print stylesheet, and a sample application.
+
+Run the skill tests:
+
+```bash
+cd .opencode/skills/cv-tailor
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
 ## Docker Hub
 
 Pull the prebuilt image:

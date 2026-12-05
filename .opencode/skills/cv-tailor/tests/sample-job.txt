@@ -1,0 +1,18 @@
+Security Analyst
+Example Bank is hiring a Security Analyst to join our Security Operations Centre in Dublin.
+
+Responsibilities:
+- Monitor alerts and investigate suspicious authentication activity.
+- Support incident response and threat detection across cloud and on-premise systems.
+- Analyse logs with SIEM tooling and document root cause findings.
+- Automate repetitive triage with Python and improve alerting quality.
+- Review identity and access management controls and support access reviews.
+- Collaborate with infrastructure teams on firewalls, networking and vulnerability management.
+- Communicate risk clearly to stakeholders and maintain evidence for audits.
+
+Requirements:
+- Experience with SIEM, incident response, threat detection and log analysis.
+- Knowledge of AWS, Docker, Linux, TCP/IP, IAM and network security.
+- Scripting skills in Python.
+- Strong communication and stakeholder management skills.
+- A third level qualification in Computer Science or a related field.

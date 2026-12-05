@@ -1,0 +1,47 @@
+ALEX MORGAN
+087 123 4567 | alex.morgan@example.com
+Dublin, Ireland
+LinkedIn: linkedin.com/in/alexmorgan | GitHub: github.com/alexmorgan
+
+EDUCATION
+BSc (Hons) Computer Science, Example University
+2022 - 2026, Dublin, Ireland
+- Grade: 2.1 expected
+- Relevant Modules: Computer Security, Networks, Databases, Operating Systems
+- Activities: CTF team, open source contributions
+
+TECHNICAL SKILLS
+Cloud & DevOps: AWS, Docker, Terraform
+Networking: TCP/IP, DNS, VPNs, firewalls
+Programming: Python, Java, TypeScript, Bash
+Systems & Monitoring: Linux, Windows, Grafana, SIEM
+Security & Forensics: Incident Response, IAM, threat detection
+
+SOFT SKILLS
+Strong communication skills built through cross-team incident response.
+Analytical problem solving applied to live production incidents.
+Calm prioritisation demonstrated during high-pressure security escalations.
+
+PROFESSIONAL EXPERIENCE
+Security Analyst, Example Bank
+2024 - Present, Dublin, Ireland
+- Built detection rules that surfaced anomalous authentication attempts and cut false positives by 35% through tuned alerting.
+- Automated triage of repeated alerts with Python, reducing manual review time by 6 hours each week and improving incident response consistency.
+- Investigated suspicious activity with SIEM queries and endpoint tooling, documenting findings for escalation.
+- Collaborated with infrastructure teams to close 12 identity and access gaps found during quarterly reviews.
+- Mentored two junior analysts on incident handling and evidence collection.
+
+IT Support Intern, Example Retail
+2023 - 2024, Cork, Ireland
+- Resolved hardware and software tickets for 150 staff, documenting fixes and recurring issues.
+- Supported network troubleshooting with TCP/IP checks and switch configuration reviews.
+
+PROJECTS
+Home Lab Intrusion Detection (Suricata, Docker, Linux)
+- Built a segmented home lab that captures and analyses simulated attacks against monitored services.
+- Tuned IDS rules and documented detection gaps for later review.
+
+OTHER
+- CompTIA Security+ (in progress)
+- Volunteer tutor for first-year programming students
+- Capture the Flag team member, national finalist

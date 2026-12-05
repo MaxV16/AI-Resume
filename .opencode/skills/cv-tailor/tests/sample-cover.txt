@@ -1,0 +1,10 @@
+﻿Dear Hiring Manager,
+
+I am applying for the Security Analyst role at Example Bank. My experience building detection rules, automating alert triage and supporting incident response maps directly to the work of your Security Operations Centre.
+
+In my current role at Example Bank, I built detection rules that cut false positives by 35% and developed Python automation that reduced manual review time by 40%. I have investigated more than 50 suspicious activity alerts using SIEM queries and endpoint tooling, and I document findings clearly for escalation. I also collaborated with infrastructure teams to close identity and access gaps during quarterly access reviews, reducing repeat findings by 25%.
+
+I would welcome the chance to discuss how my incident handling, log analysis and evidence collection experience can support your team. Thank you for considering my application.
+
+Sincerely,
+Alex Morgan
